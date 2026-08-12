@@ -1,0 +1,7 @@
+{
+  "project": "Dynamic Travel Route Planner",
+  "version": "1.0",
+  "status": "portfolio prototype",
+  "data_note": "Crowd-density dataset is synthetic/demo data.",
+  "model": "Gradient Boosting Regressor selected on demo data"
+}

@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Indian Temples | Dynamic Travel Route Planner</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <style>
+      .main-container {
+            font-family: "Roboto";
+        }
+
+       
+
+        .wiki-logo {
+            margin-bottom: 30px;
+            width: 150px;
+            border: opx;
+            border-radius: 10px;
+        }
+
+        .search-input {
+            margin-top: 10px;
+            border: opx;
+            border-radius: 10px;
+            padding: 10px;
+            
+            font-size: 18px;
+            height: 40px;
+        }
+
+        .search-results {
+            width: 100%;
+            padding-left: 20px;
+            color: white;
+        }
+
+        /* Search Result Item */
+.result-item {
+    margin-bottom: 20px;
+    color: white; /* Ensures that the text is white */
+}
+
+/* Search Result Title */
+.result-title {
+    font-size: 22px;
+    color:orange; /* Title in white */
+    text-decoration: none;
+}
+
+/* Search Result URL */
+.result-url {
+    color: #00FF00; /* If you want the link to remain green or use white: change to 'white' */
+    text-decoration: none;
+}
+
+/* Search Result Description */
+.link-description {
+    font-size: 15px;
+    color: white; /* Description in white */
+}
+.wiki{
+   
+    background-color: rgba(0, 0, 0, 0.5);
+        
+        
+        border: 0px;
+        border-radius: 20px;
+}
+      .b{
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 0px;
+        border-radius: 20px;
+
+      
+      }
+      .back {
+    background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Tirumala%20temple.JPG');
+    background-size: auto; /* Maintains original image size */
+    background-attachment: fixed;
+    background-repeat: repeat; /* Repeats the image horizontally and vertically */
+    background-position: top left; /* Starts repeating from the top-left corner */
+    
+}
+.info{
+        color:white;
+        background:black;
+        border: 2px solid rgb(8, 8, 56);
+        
+        border-radius: 20px;
+      }
+      .info:hover{
+        color:white;
+        background:rgb(9, 9, 9);
+        border: 2px solid rgb(8, 8, 56);
+        
+        border-radius: 20px;
+      }
+      
+      .video{
+        border: 2px solid rgb(40, 9, 4);
+        text-align: center;
+        border-radius: 20px;
+      }
+      .nav{
+        background-color: rgb(10, 9, 9);
+        color: aliceblue;
+      }
+      .li{
+        background-color: rgb(120, 115, 115);
+        color: black;
+        border: 0px;
+        border-radius: 5px;
+        margin: 10px;
+        padding-left: 10px;
+        padding-right: 10px;
+        height: 40px;
+        text-align: center;
+      }
+      .li:hover{
+        
+        background-color: rgb(80, 77, 73);
+        color: rgb(253, 251, 251);
+        border: 0px;
+        border-radius: 5px;
+        margin: 10px;
+        padding-left: 10px;
+        padding-right: 10px;
+        height: 40px;
+        text-align: center;
+      
+      }
+      .lit{
+        background-image: url('fortsimages/ICON.jpg');
+        border: 0px;
+        border-radius: 5px;
+      
+        
+        
+        text-align: center;
+      }
+      .BadrinathTemple {
+        background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Badrinath%20Temple.JPG');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px; 
+    }
+    .RamanathaswamyTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Ramanathaswamy%20Temple.jpg');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px; 
+    }
+    .JagannathTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Jagannath%20Temple%2C%20Puri%2C%20Odisha.jpg');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px; 
+    }
+    .DwarkadhishTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Dwarkadhish%20Temple%2C%20Dwarka%2C%20Gujarat.JPG');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px;  
+    }
+    .BrahmajiTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/The%20Brahma%20Temple%20at%20Pushkar%2C%20Rajasthan.jpg');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px;  
+    }
+    .KedarnathTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Kedarnath%20shrine.jpg');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px;
+    }
+    .AmarnathTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Shri%20Amarnath%20cave.jpg');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px;
+    } 
+    .ISKCONTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/ISKCON%20Temple.jpg');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px;
+    }
+    .KashiVishwanathTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Kashi%20vishwanath%20temple.jpg');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px;
+    }
+    .VaishnoDeviTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Vaishno%20devi%20temple.jpg');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px;
+    }
+    .TirumalaVenkateswaraTemple{
+      background-image: url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Tirumala%20temple.JPG');
+    border: opx;
+    border-radius: 10px;
+    background-size: cover;
+    width: 100%; 
+    height: 300px;
+    }
+.Title{
+        color: white;
+        font-size: medium;
+        font-weight: 20px;
+        background-color: rgb(241, 98, 8);
+        border: 0px;
+        border-radius: 20px;
+        padding: 10px;
+        text-align: center;
+      }
+      .Ti{
+        color:white;
+        text-align: center;
+      }
+      .Til{
+        color:white;
+        text-align: center;
+      }
+      .Thi{
+        color: white;
+        background-color: rgb(46, 48, 49);
+        border: 0px;
+        border-radius: 20px;
+      }
+      .Thi:hover{
+        color: white;
+        background-color: rgb(30, 32, 34);
+        border: 0px;
+        border-radius: 20px;
+      }
+      .fixed-top {
+        background-color: black;
+         position: fixed;
+         top: 0;
+         right: 0;
+         left: 0;
+         z-index: 1030; /* Keeps the navbar above other content */
+        }
+      body{
+        padding-top: 70px;
+      }
+      .vertical-nav {
+      background-color: #343a40; /* Dark background */
+      height: 90vh; /* Full height */
+      color: white;
+    }
+    .vertical-nav a {
+      color: white;
+    }
+    .vertical-nav a:hover {
+      background-color: #495057; /* Darker shade on hover */
+    }
+    .bg{
+      background-color: black;
+      border: 0px;
+      border-radius: 10px;
+    }
+    .navi{
+      background-color: #495057;
+       color: aliceblue;
+       margin: 10px;
+       border: 0px;
+       border-radius: 10px;
+    }
+    </style>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="container col-12">
+        <div class="row">
+          <div class="col-12 nav">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+              <button class="lit" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span>
+                  <a class="navbar-brand" href="#">
+                    <img src="fortsimages/ICON.jpg" height="50PX" width="50PX">
+                  </a>
+                </span>
+              </button>
+              <div class="collapse navbar-collapse navbar-item-alignment" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                  <a class="nav-link li" href="index.html">Home<span class="sr-only">(current)</span></a>
+                  <a class="nav-link li" href="Temple.html">Temples</a>
+                  <a class="nav-link li" href="Forts.html">Forts</a>
+                  <a class="nav-link li" href="beaches.html">Beaches</a>
+                  <a class="nav-link li" href="follow.html">Follow Us</a>
+                  <!-- Search Input -->
+                  <div class="wiki-search-header text-center ml-auto">
+                    <input placeholder="Search Place Here" type="search" class="search-input w-100" id="searchInput" />
+                  </div>
+                </div>
+                </div>
+              </div>
+            </nav>
+          </div>
+         </div>
+  </div></div>
+  
+  
+  
+  
+  <div class="col-12 back ">
+    
+
+
+    <div class="container col-12  wiki" id="tirupati">
+      <div class="d-none" id="spinner">
+          <div class="d-flex justify-content-center">
+            <div class="spinner-border" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    
+    
+    <div class="container col-12  b" id="tirupati">
+       <div class="row">
+      <div class=" col-12 col-lg-3">
+          <h4 class="Title Til"> Tirumala Venkateswara Temple</h4>
+        <p class="col-12  TirumalaVenkateswaraTemple" height="300"   ></p>
+      </div>
+      <div class="col-12 col-lg-3 info">
+        <h4 class="card-title Til"> Tirumala Venkateswara Temple</h4>
+        <p class="card-text ">Tirumala Venkateswara Temple, located in the Tirumala Hills near Tirupati, Andhra Pradesh, is one of the most sacred and wealthiest Hindu temples in the world. Dedicated to Lord Venkateswara, an incarnation of Lord Vishnu, the temple is a key pilgrimage site, attracting millions of devotees every year.
+
+          Known for its stunning Dravidian architecture, the temple is famous for the ritual of devotees offering their hair as an act of devotion. The annual Brahmotsavam festival is a major event celebrated with grandeur. The temple is believed to bring blessings, prosperity, and fulfillment of wishes to those who visit and worship Lord Venkateswara.</p>
+      </div>
+
+      <div class="col-12 col-lg-3 mt-2">
+          
+        <iframe class="video" width="300" height="300" src="https://www.youtube.com/embed/2mjNmD0lT3g?si=BjqgJrGL2ov1VQfg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      
+    </div>
+      
+    <div class="col-12 col-lg-3 mt-2">
+          
+      <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=2429142&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="318" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+    <a href="https://www.google.com/maps/dir//Tirupati,+Andhra+Pradesh/@13.6276389,79.3441014,12z/data=!4m18!1m8!3m7!1s0x3a4d4b0f88620427:0xcf4152d1daca0cac!2sTirupati,+Andhra+Pradesh!3b1!8m2!3d13.6287557!4d79.4191795!16zL20vMDg5bHJj!4m8!1m0!1m5!1m1!1s0x3a4d4b0f88620427:0xcf4152d1daca0cac!2m2!1d79.4191795!2d13.6287557!3e3?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+        <button class="btn btn-success">Directions</button>
+    </a>
+  </div></div></div>
+
+
+
+  <div class="container col-12  b" id="Rameswaram">
+    <div class="row">
+   <div class=" col-12 col-lg-3">
+       <h4 class="Title Til"> Ramanathaswamy Temple</h4>
+     <p class="col-12  RamanathaswamyTemple" height="300"   ></p>
+   </div>
+   <div class="col-12 col-lg-3 info">
+     <h4 class="card-title Til"> Ramanathaswamy Temple</h4>
+     <p class="card-text ">Ramanathaswamy Temple is a renowned Hindu temple located on Rameswaram Island in Tamil Nadu, India. It is dedicated to Lord Shiva and is one of the 12 Jyotirlinga shrines, making it one of the holiest temples for Shaivites. The temple is famous for its impressive architecture, including the longest corridor of any Hindu temple, stretching over 1,200 meters with beautifully carved pillars.
+
+      According to legend, the temple is closely tied to the Ramayana, as it is believed that Lord Rama worshipped Lord Shiva here to atone for killing Ravana. The temple is also a significant pilgrimage site for those undertaking the Char Dham yatra.</p>
+   </div>
+
+   <div class="col-12 col-lg-3 mt-2">
+       
+    <iframe width="300" height="300" class="video" src="https://www.youtube.com/embed/WOqCMnF4haw?si=9rWzhHCOzXI5l2Tp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   
+ </div>
+   
+ <div class="col-12 col-lg-3 mt-2">
+       
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=9021374&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="318" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+ <a href="https://www.google.com/maps/dir//Sri+Arulmigu+Ramanathaswamy+Temple,+Rameswaram,+Tamil+Nadu+623526/@9.2881136,79.314817,17z/data=!4m17!1m7!3m6!1s0x3b01e3dc4949ac6d:0x9ffdab70cc4aa4ba!2sSri+Arulmigu+Ramanathaswamy+Temple!8m2!3d9.2881136!4d79.3173919!16s%2Fm%2F026lcs2!4m8!1m0!1m5!1m1!1s0x3b01e3dc4949ac6d:0x9ffdab70cc4aa4ba!2m2!1d79.3173919!2d9.2881136!3e3?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+     <button class="btn btn-success">Directions</button>
+ </a>
+</div></div></div>
+   
+
+
+
+<div class="container col-12  b" id="Jagannath">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> Jagannath Temple</h4>
+   <p class="col-12  JagannathTemple" height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> Jagannath Temple</h4>
+   <p class="card-text ">Jagannath Temple is a famous Hindu temple located in Puri, Odisha, dedicated to Lord Jagannath, an incarnation of Lord Vishnu. It is one of the four sacred Char Dham pilgrimage sites in India. The temple is renowned for its annual Rath Yatra (Chariot Festival), where the deities Jagannath, Balabhadra, and Subhadra are taken out in massive chariots through the streets of Puri.
+
+    Built in the 12th century, the temple's architecture is an iconic example of Kalinga style. The deities here are uniquely made of wood and are ceremoniously replaced every 12-19 years in a ritual known as "Nabakalebara."</p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe width="300" height="300" class="video" src="https://www.youtube.com/embed/pyZeP6Cyh0I?si=_lbKEesDtZsyEEnj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=3856621&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="318" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/dir//Shree+Jagannatha+Temple+Puri,+Puri,+Odisha+752001/@16.8640876,72.3246437,6z/data=!4m18!1m8!3m7!1s0x3a19c6b8bfe386af:0x8f052c84639c7d48!2sShree+Jagannatha+Temple+Puri!8m2!3d19.8049379!4d85.8179386!15sChVqYWdhbm5hdGggdGVtcGxlIHB1cmlaFyIVamFnYW5uYXRoIHRlbXBsZSBwdXJpkgEMaGluZHVfdGVtcGxl4AEA!16zL20vMGN2eDd4!4m8!1m0!1m5!1m1!1s0x3a19c6b8bfe386af:0x8f052c84639c7d48!2m2!1d85.8179386!2d19.8049379!3e3?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+<div class="container col-12  b" id="Dwarka">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> Dwarkadhish Temple</h4>
+   <p class="col-12  DwarkadhishTemple" height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> Dwarkadhish Temple</h4>
+   <p class="card-text ">Dwarkadhish Temple, also known as the Jagat Mandir, is a revered Hindu temple located in Dwarka, Gujarat. Dedicated to Lord Krishna, who is worshipped as "Dwarkadhish" or "King of Dwarka," it is one of the four Char Dham pilgrimage sites in India. The temple is believed to be over 2,000 years old and is built in the Chalukya architectural style, featuring a five-story tower supported by 72 pillars.
+
+    According to legend, the temple marks the site where Lord Krishna established his kingdom after leaving Mathura. It holds great spiritual significance for devotees and is a major pilgrimage destination, especially during festivals like Janmashtami.</p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe width="300" height="300" class="video" src="https://www.youtube.com/embed/-NfXK4op4F4?si=3y7c0rsYWL6qQdM8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe src="https://api.wo-cloud.com/content/widget/?geoObjectKey=12295955&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="318" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/dir//F32W%2BQ9X+Shri+Beyt+Dwarkadhish+Temple,+Beyt+Dwarka,+Gujarat+361330/@22.4519661,68.5357189,10z/data=!4m18!1m8!3m7!1s0x3956a4ab24acb95b:0x97218220f669d0c0!2sShri+Beyt+Dwarkadhish+Temple!8m2!3d22.4519949!4d69.0959985!15sChJEd2Fya2FkaGlzaCBUZW1wbGVaFCISZHdhcmthZGhpc2ggdGVtcGxlkgEMaGluZHVfdGVtcGxl4AEA!16s%2Fg%2F1hc7gvqxz!4m8!1m0!1m5!1m1!1s0x3956a4ab24acb95b:0x97218220f669d0c0!2m2!1d69.0959985!2d22.4519949!3e3?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+
+
+<div class="container col-12  b" id="Brahmaji">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> Brahmaji Temple</h4>
+   <p class="col-12  BrahmajiTemple" height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> Brahmaji Temple</h4>
+   <p class="card-text ">The Brahmaji Temple, located in Pushkar, Rajasthan, is one of the few temples in the world dedicated to Lord Brahma, the creator in the Hindu Trinity. The temple, believed to be over 2,000 years old, features a striking red spire and a silver-topped statue of Lord Brahma seated in a lotus position.
+
+    According to legend, Lord Brahma performed a sacred ritual at Pushkar Lake, and the temple was built to honor him. It holds great religious significance, especially during the annual Pushkar Camel Fair and the Kartik Purnima festival, when pilgrims gather for holy dips in the nearby Pushkar Lake.</p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" width="300" height="300" src="https://www.youtube.com/embed/E2RS1loC_jU?si=Eh7NF-pm0uo2O4ol" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=12021741&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="318" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/place/Jagatpita+Shri+Brahma+Mandir/@25.064522,70.9919791,7z/data=!4m10!1m2!2m1!1sBrahmaji+Temple!3m6!1s0x396bdd202ebaf0d9:0x8526563922af8710!8m2!3d26.4874255!4d74.5489438!15sCg9CcmFobWFqaSBUZW1wbGVaESIPYnJhaG1hamkgdGVtcGxlkgEMaGluZHVfdGVtcGxl4AEA!16s%2Fm%2F02704tg?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+
+
+<div class="container col-12  b" id="Kedarnath">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> Kedarnath Temple</h4>
+   <p class="col-12  KedarnathTemple" height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> Kedarnath Temple</h4>
+   <p class="card-text ">Kedarnath Temple is a sacred Hindu temple located in the Garhwal Himalayas of Uttarakhand, India, and is dedicated to Lord Shiva. It is one of the twelve Jyotirlingas and a key part of the Char Dham pilgrimage. Situated at an altitude of 3,583 meters, it is known for its breathtaking surroundings, nestled amidst snow-capped peaks.
+
+    The temple's origins are linked to the Pandavas from the Mahabharata, who are said to have built it to seek Lord Shiva's blessings. Due to its high altitude, the temple remains open only from April to November, closing during winter when the region is covered in snow.</p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" width="300" height="300" src="https://www.youtube.com/embed/mEb6Y1bKw5c?si=bB06bbOLYEeBuiY7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=19498128&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="318" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/place/Shri+Kedarnath+Jyotirlinga+Temple/@31.5149966,75.2008162,6.6z/data=!4m6!3m5!1s0x39083ee08aa6b0b5:0xdbbdae8b9602ee02!8m2!3d30.7346267!4d79.0668943!16s%2Fm%2F026jlcg?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+
+<div class="container col-12  b" id="Amarnath">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> Amarnath Temple </h4>
+   <p class="col-12  AmarnathTemple " height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> Amarnath Temple </h4>
+   <p class="card-text ">Amarnath Temple is a sacred Hindu shrine located in the Jammu and Kashmir region of India, dedicated to Lord Shiva. It is renowned for housing a naturally formed ice lingam inside a cave at an altitude of about 3,888 meters in the Himalayas. The lingam, representing Lord Shiva, is believed to wax and wane with the phases of the moon.
+
+    The temple is an important pilgrimage site, attracting thousands of devotees during the annual Amarnath Yatra, held during July and August. According to legend, this cave is where Lord Shiva revealed the secret of immortality to Goddess Parvati. The trek to the cave is considered both spiritually significant and physically challenging due to the rugged terrain.</p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" width="300" height="300" src="https://www.youtube.com/embed/rRSvANJv5Mc?si=Vxzwz8K0t4pOax_W" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=51639277&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="290" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/dir//Shri+Amarnath+Cave+Temple,+Baltal+Amarnath+Trek,+Forest+Block,+Pahalgam,+Jammu+and+Kashmir+192230/@34.2933712,75.1882758,10.33z/data=!4m17!1m7!3m6!1s0x38e24fca96056755:0xdfd15d625912515e!2sShri+Amarnath+Cave+Temple!8m2!3d34.2156918!4d75.5041201!16zL20vMDdnZHFr!4m8!1m0!1m5!1m1!1s0x38e24fca96056755:0xdfd15d625912515e!2m2!1d75.5041201!2d34.2156918!3e3?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+
+
+<div class="container col-12  b" id="ISKCONTemple">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> ISKCON Temple</h4>
+   <p class="col-12  ISKCONTemple" height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> ISKCON Temple</h4>
+   <p class="card-text ">ISKCON Temple, also known as the Hare Krishna Temple, is part of the global network of temples run by the International Society for Krishna Consciousness (ISKCON). Founded by A.C. Bhaktivedanta Swami Prabhupada in 1966, ISKCON is dedicated to the worship of Lord Krishna and promoting the teachings of the Bhagavad Gita and the Vedic scriptures.
+
+    The temples are known for their vibrant spiritual atmosphere, devotional chanting (kirtan), and vegetarian food offerings (prasadam). The ISKCON movement emphasizes bhakti-yoga, or devotion to Krishna, and the temples often serve as community centers where people come for spiritual learning, meditation, and celebration of festivals like Janmashtami and Radhashtami.
+    </p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" width="300" height="300" src="https://www.youtube.com/embed/7lNOknzGPR8?si=8JjzJJWFOONypiae" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=8001009&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="290" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/dir//HM98%2B352+ISKCON+Jagannath+Temple,+Vrindavan,+Chaitanya+Vihar,+Vrindavan,+Uttar+Pradesh+281121/@27.5621036,77.5670162,12z/data=!4m18!1m8!3m7!1s0x39736f831c119a8b:0x2ae5daad7b5beb39!2sISKCON+Jagannath+Temple,+Vrindavan!8m2!3d27.5677777!4d77.6653908!15sCjlJU0tDT04gVGVtcGxlIGluIFZyaW5kYXZhbiwgTWF0aHVyYSwgVXR0YXIgUHJhZGVzaCwgSW5kaWEiA4gBAZIBDGhpbmR1X3RlbXBsZeABAA!16s%2Fg%2F11s96c_gr6!4m8!1m0!1m5!1m1!1s0x39736f831c119a8b:0x2ae5daad7b5beb39!2m2!1d77.6653928!2d27.5677763!3e3?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+<div class="container col-12  b" id="Kashi">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> Kashi Vishwanath Temple</h4>
+   <p class="col-12  KashiVishwanathTemple" height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> Kashi Vishwanath Temple</h4>
+   <p class="card-text ">Kashi Vishwanath Temple is a highly revered Hindu temple located in Varanasi, Uttar Pradesh, dedicated to Lord Shiva. It is one of the twelve Jyotirlingas, making it one of the most sacred temples in India. Situated on the western bank of the Ganges River, the temple is considered the spiritual heart of Varanasi, a city often referred to as the "City of Shiva."
+
+    The temple has a rich history, having been rebuilt multiple times due to invasions. It holds deep religious significance, with pilgrims from all over the world visiting to seek blessings and perform rituals. It is believed that a visit to Kashi Vishwanath grants liberation or "moksha" from the cycle of rebirth.</p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" width="300" height="300" src="https://www.youtube.com/embed/yYCy15_J1R8?si=KzkDW3ECe-INbAXm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=16650166&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="290" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/dir//Red+Fort,+Netaji+Subhash+Marg,+Lal+Qila,+Chandni+Chowk,+New+Delhi,+Delhi,+110006/@28.621031,77.1906729,13z/data=!4m12!1m2!2m1!1sRed+Fort!4m8!1m0!1m5!1m1!1s0x390cfce26ec085ef:0x441e32f4fa5002fb!2m2!1d77.2410203!2d28.6561592!3e3?entry=ttu&g_ep=EgoyMDI0MDkyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+<div class="container col-12  b" id="VaishnoDeviTemple">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> Vaishno Devi Temple</h4>
+   <p class="col-12  VaishnoDeviTemple" height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> Vaishno Devi Temple</h4>
+   <p class="card-text ">Vaishno Devi Temple is a famous Hindu shrine located in the Trikuta Mountains of Jammu and Kashmir, dedicated to the goddess Vaishno Devi, an incarnation of Goddess Durga. It is one of the most visited pilgrimage sites in India, attracting millions of devotees each year. The temple is situated at an altitude of about 5,200 feet, and pilgrims undertake a trek of approximately 13 kilometers from the base town of Katra to reach the holy cave.
+
+    Inside the cave, the goddess is worshipped in the form of three natural rock formations called Pindis, symbolizing the three goddesses—Maha Kali, Maha Lakshmi, and Maha Saraswati. Pilgrims believe that visiting Vaishno Devi grants blessings and fulfills wishes.</p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" width="300" height="300" src="https://www.youtube.com/embed/4aemAFY-VsI?si=-DSXeJ85H8DfsSdP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=68776799&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="290" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/dir//XWRJ%2BJP9+Vaishno+Devi,+Katra,+182320/@32.9915314,74.779519,11z/data=!4m18!1m8!3m7!1s0x391e79d4225ded4f:0xce38958698c9a43!2sVaishno+Devi!8m2!3d32.9915491!4d74.9318698!15sChNWYWlzaG5vIERldmkgVGVtcGxlWhUiE3ZhaXNobm8gZGV2aSB0ZW1wbGWSAQxoaW5kdV90ZW1wbGXgAQA!16s%2Fg%2F11sy7306c1!4m8!1m0!1m5!1m1!1s0x391e79d4225ded4f:0xce38958698c9a43!2m2!1d74.9318699!2d32.9915492!3e3?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+
+<div class="container col-12  b" id="Badrinath">
+  <div class="row">
+ <div class=" col-12 col-lg-3">
+     <h4 class="Title Til"> Badrinath Temple</h4>
+   <p class="col-12  BadrinathTemple" height="300"   ></p>
+ </div>
+ <div class="col-12 col-lg-3 info">
+   <h4 class="card-title Til"> Badrinath Temple</h4>
+   <p class="card-text ">Badrinath Temple, located in the town of Badrinath in Uttarakhand, India, is one of the most sacred Hindu temples dedicated to Lord Vishnu. It is part of the Char Dham pilgrimage and the Chota Char Dham, revered in both traditions. Set against the backdrop of the majestic Himalayas, the temple sits near the Alaknanda River. The temple's origins date back to ancient times, though the current structure was rebuilt in the 8th century by Adi Shankaracharya. Its striking arc</p>
+ </div>
+
+ <div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" width="300" height="300" src="https://www.youtube.com/embed/zbxIirUkSH0?si=Sj5Dmjh5dA4ALbaN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ 
+</div>
+ 
+<div class="col-12 col-lg-3 mt-2">
+     
+  <iframe class="video" src="https://api.wo-cloud.com/content/widget/?geoObjectKey=7703514&language=en&region=US&timeFormat=HH:mm&windUnit=mph&systemOfMeasurement=imperial&temperatureUnit=fahrenheit" name="CW2" scrolling="no" width="290" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>
+<a href="https://www.google.com/maps/dir/32.7812856,75.1770923/PFVR%2BX9G+Shree+Badrinath+Temple,+Badri+to+Mata+Murti+road,+Badrinath,+Uttarakhand+246422/@30.7387674,77.4044386,7.65z/data=!4m9!4m8!1m0!1m5!1m1!1s0x39a78c1fc736a8e5:0xb19c97240a0e94ef!2m2!1d79.4912552!2d30.7448079!3e3?entry=ttu&g_ep=EgoyMDI0MDkyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+
+   <button class="btn btn-success">Directions</button>
+</a>
+</div></div></div>
+
+
+</div>
+      
+      
+    
+    </div></div></div>
+      
+
+    <script>
+      let searchInputEl = document.getElementById("searchInput");
+      let searchResultsEl = document.getElementById("searchResults");
+      let spinnerEl = document.getElementById("spinner");
+  
+      function createAndAppendSearchResult(result) {
+        let { link, title, description } = result;
+  
+        let resultItemEl = document.createElement("div");
+        resultItemEl.classList.add("result-item");
+        searchResultsEl.appendChild(resultItemEl);
+  
+        // Create Title Element
+        let titleEl = document.createElement("a");
+        titleEl.classList.add("result-title");
+        titleEl.textContent = title;
+        titleEl.href = link;
+        titleEl.target = "_blank";
+        resultItemEl.appendChild(titleEl);
+  
+        // Create Break Element
+        let breakEl = document.createElement("br");
+        resultItemEl.appendChild(breakEl);
+  
+        // Create URL Element
+        let urlEl = document.createElement("a");
+        urlEl.classList.add("result-url");
+        urlEl.target = "_blank";
+        urlEl.textContent = link;
+        resultItemEl.appendChild(urlEl);
+  
+        // Create Another Break Element
+        let lineEl = document.createElement("br");
+        resultItemEl.appendChild(lineEl);
+  
+        // Create Description Element
+        let descriptionEl = document.createElement("p");
+        descriptionEl.classList.add("link-description");
+        descriptionEl.textContent = description;
+        resultItemEl.appendChild(descriptionEl);
+      }
+  
+      function displayResults(searchResults) {
+        spinnerEl.classList.add("d-none");
+        searchResultsEl.innerHTML = "";
+        for (let result of searchResults) {
+          createAndAppendSearchResult(result);
+        }
+      }
+  
+      function searchInput(event) {
+        if (event.key === "Enter") {
+          searchResultsEl.innerHTML = "";    
+          spinnerEl.classList.remove("d-none");
+          let searchInput = searchInputEl.value;
+          let url = "https://apis.ccbp.in/wiki-search?search=" + searchInput;
+          let options = { method: "GET" };
+  
+          fetch(url, options)
+            .then(function(response) {
+              return response.json();
+            })
+            .then(function(jsonData) {
+              let { search_results } = jsonData;
+              displayResults(search_results);
+            });
+        }
+      }
+  
+      searchInputEl.addEventListener("keydown", searchInput);
+    </script>
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+  </body>
+</html>

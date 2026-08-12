@@ -1,0 +1,16 @@
+{
+  "best_model": "Gradient Boosting",
+  "metrics": {
+    "Random Forest": {
+      "MAE": 0.0502,
+      "RMSE": 0.0586,
+      "R2": 0.8571
+    },
+    "Gradient Boosting": {
+      "MAE": 0.0477,
+      "RMSE": 0.0573,
+      "R2": 0.8633
+    }
+  },
+  "note": "Demo dataset; metrics are illustrative and should not be treated as live traffic accuracy."
+}
