@@ -2,6 +2,19 @@
 
 This version intentionally preserves the **original website interface, destination cards, images, navigation, and red crowd-density heatmap**. The additions are limited to the missing functional layer: an ML-powered crowd prediction API and a crowd-aware Dijkstra route recommendation panel.
 
+## Tech Stack
+
+- Python
+- Flask
+- Pandas
+- NumPy
+- Scikit-learn
+- HTML5
+- CSS3
+- JavaScript
+- Dijkstra's Algorithm
+- Machine Learning
+
 ## Run in VS Code
 
 From this folder:
